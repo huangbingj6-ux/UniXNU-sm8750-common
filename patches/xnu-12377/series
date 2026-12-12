@@ -1,0 +1,7 @@
+# SoC patch paths for xnu-12377, one per line in application order.
+# DRAFT: copied from UniXNU-sm8550-common. The SMP patch uses a BCM2837 guard
+# that also covers SM8550's Affinity1 core numbering; SM8750 (Oryon) must be
+# verified to use the same affinity layout before this is applied (PAC test on
+# the device confirmed 8 cores are usable, but affinity numbering is separate).
+sheng-platform-power.patch
+native-smp-secondary.patch

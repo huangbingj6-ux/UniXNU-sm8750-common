@@ -1,0 +1,18 @@
+"schema_version" = 2
+
+["soc"]
+"name" = "sm8750"
+"description" = "Qualcomm SM8750 (Snapdragon 8 Elite, Oryon)"
+"source_repository" = "https://github.com/yzddmr6/linux-sm8750"
+# Pinned SM8750 mainline source. This is the main commit as of 2026-12-12;
+# the GPU/SMMU/UFS addresses in dts/sm8750.dtsi were read from this tree.
+# Confirm it is the intended reviewed revision before promoting the repo.
+"source_revision" = "e87020348141086978e542fcd9661fbf4359e82a"
+
+
+["components"]
+# SM8750 SoC component set. Adreno830 + Sm8750Platform are now registered in
+# the forked UniXNU/components.toml (see 阶段1本地组件改造.md): Adreno830's
+# implementation comes from the device repo drivers/Adreno830 (resolved as a
+# device module), while Sm8750Platform is supplied by this SoC repo's kits/.
+"include" = ["ArmCpu", "ArmDTPlatform", "Sm8750Platform", "Adreno830"]
